@@ -1,0 +1,11 @@
+.venu/
+venu/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.db
+*.db

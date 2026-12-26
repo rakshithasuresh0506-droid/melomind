@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Toolkit | MeloMind</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple: #7953b8;
+            --dark-purple: #49316f;
+            --lavender: #eee7ff;
+            --light-lavender: #f8f5ff;
+            --white: #ffffff;
+            --text: #554b66;
+            --muted: #8d829e;
+            --shadow: 0 12px 35px rgba(104, 74, 153, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: linear-gradient(135deg, #f9f6ff, #eee7ff, #faf7ff);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        nav {
+            width: min(1150px, 92%);
+            margin: 20px auto;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow);
+        }
+
+        .brand {
+            color: var(--dark-purple);
+            font-size: 23px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .brand span {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1.3px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--purple);
+        }
+
+        main {
+            width: min(1100px, 92%);
+            margin: 35px auto 60px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 32px 15px 35px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: #e7dcff;
+            color: var(--purple);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-purple);
+        }
+
+        h1 {
+            font-size: clamp(34px, 5vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        .section-heading {
+            margin: 30px 0 20px;
+        }
+
+        .section-heading h2 {
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(104, 74, 153, 0.16);
+        }
+
+        .emoji {
+            width: 57px;
+            height: 57px;
+            display: grid;
+            place-items: center;
+            background: var(--light-lavender);
+            border-radius: 18px;
+            font-size: 29px;
+            margin-bottom: 17px;
+        }
+
+        .card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--muted);
+            margin-bottom: 19px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #8b67c8, #6846a6);
+            color: white;
+            padding: 12px 17px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn.secondary {
+            background: #eee7ff;
+            color: var(--dark-purple);
+        }
+
+        .exercise-panel {
+            margin-top: 22px;
+            background: white;
+            padding: 28px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            display: none;
+            text-align: center;
+        }
+
+        .exercise-panel.show {
+            display: block;
+            animation: appear 0.35s ease;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .breathing-circle {
+            width: 155px;
+            height: 155px;
+            margin: 25px auto;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: radial-gradient(circle, #fff, #e4d5ff);
+            border: 3px solid #d4c1ff;
+            box-shadow: 0 0 35px rgba(137, 99, 204, 0.2);
+            transition: transform 4s ease-in-out;
+        }
+
+        .breathing-circle.expand {
+            transform: scale(1.22);
+        }
+
+        #breathInstruction {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--dark-purple);
+        }
+
+        #breathCount {
+            color: var(--muted);
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        .mood-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .mood-option {
+            border: 2px solid #eee7ff;
+            background: #faf8ff;
+            border-radius: 18px;
+            padding: 15px 13px;
+            min-width: 95px;
+            color: var(--text);
+            transition: 0.2s;
+        }
+
+        .mood-option .face {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 7px;
+        }
+
+        .mood-option.selected {
+            border-color: var(--purple);
+            background: #eee7ff;
+            transform: translateY(-3px);
+        }
+
+        .mood-option small {
+            font-weight: 600;
+        }
+
+        .status-message {
+            min-height: 24px;
+            margin-top: 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--purple);
+        }
+
+        .mood-history {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .mood-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f0eafa;
+            font-size: 13px;
+        }
+
+        .mood-entry:last-child {
+            border-bottom: none;
+        }
+
+        .mood-entry span:last-child {
+            color: var(--muted);
+            text-align: right;
+        }
+
+        .activity-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .activity {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            background: #faf8ff;
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .activity input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--purple);
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .activity label {
+            font-size: 13px;
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        .activity label strong {
+            display: block;
+            color: var(--dark-purple);
+            margin-bottom: 2px;
+        }
+
+        .quote {
+            margin-top: 28px;
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #e7dcff, #f7efff);
+        }
+
+        .quote .quote-mark {
+            font-size: 30px;
+        }
+
+        .quote p {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-purple);
+            font-size: 22px;
+            line-height: 1.6;
+            margin: 8px auto 10px;
+            max-width: 650px;
+        }
+
+        .quote small {
+            color: var(--muted);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px 10px 35px;
+        }
+
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.3;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .heart-one {
+            top: 25%;
+            left: 3%;
+            font-size: 28px;
+        }
+
+        .heart-two {
+            right: 4%;
+            top: 65%;
+            font-size: 23px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-8deg); }
+            50% { transform: translateY(-18px) rotate(8deg); }
+        }
+
+        @media (max-width: 850px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 17px;
+            }
+
+            .nav-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            main {
+                margin-top: 20px;
+            }
+
+            .hero {
+                padding-top: 22px;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .mood-option {
+                min-width: 78px;
+                padding: 12px 8px;
+            }
+
+            .quote p {
+                font-size: 19px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="floating-heart heart-one">💜</div>
+    <div class="floating-heart heart-two">✨</div>
+
+    <nav>
+        <a href="index.html" class="brand">
+            ✦ MeloMind
+            <span>BETTER MINDS · BRIGHTER DAYS</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="journey.html">Journey</a>
+            <a href="chatbot.html">Chatbot</a>
+            <a href="wellness.html" class="active">Wellness</a>
+            <a href="gesture.html">Gestures</a>
+            <a href="mood.html">Mood Tracker</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <span class="eyebrow">🌷 YOUR PERSONAL SELF-CARE SPACE</span>
+            <h1>A Little Care Goes<br> A Long Way 💜</h1>
+            <p>
+                Take a gentle pause from your busy day. Explore simple activities
+                to relax your mind, understand your feelings, and make space for yourself.
+                You deserve the same kindness you give to others.
+            </p>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>Your Wellness Toolkit ✨</h2>
+                <p>Choose what feels right for you today. There is no perfect way to feel better.</p>
+            </div>
+
+            <div class="grid">
+                <article class="card">
+                    <div class="emoji">🌬️</div>
+                    <h3>Mindful Breathing</h3>
+                    <p>
+                        Slow down, release some tension, and focus on the present
+                        moment with a gentle guided breathing exercise.
+                    </p>
+                    <button class="btn" onclick="openPanel('breathingPanel')">
+                        Start Breathing
+                    </button>
+                </article>
+
+                <article class="card">
+                    <div class="emoji">💗</div>
+                    <h3>Mood Check-In</h3>
+                    <p>
+                        Pause and notice how you feel. Every emotion deserves
+                        to be acknowledged without judgment.
+                    </p>
+                    <button class="btn" onclick="openPanel('moodPanel')">
+                        Check My Mood
+                    </button>
+                </article>
+
+                <article class="card">
+                    <div class="emoji">🌸</div>
+                    <h3>Self-Care Checklist</h3>
+                    <p>
+                        Build small, kind habits into your day. Little steps
+                        can make self-care feel more manageable.
+                    </p>
+                    <button class="btn" onclick="openPanel('selfCarePanel')">
+                        Explore Self-Care
+                    </button>
+                </article>
+
+                <article class="card">
+                    <div class="emoji">📝</div>
+                    <h3>Gratitude Moment</h3>
+                    <p>
+                        Reflect on one small thing that brought comfort,
+                        joy, or meaning to your day.
+                    </p>
+                    <button class="btn" onclick="openPanel('gratitudePanel')">
+                        Write a Note
+                    </button>
+                </article>
+
+                <article class="card">
+                    <div class="emoji">🧘</div>
+                    <h3>Relaxation Break</h3>
+                    <p>
+                        Give yourself permission to step away from your tasks
+                        and enjoy a short, screen-free pause.
+                    </p>
+                    <button class="btn" onclick="startRelaxation()">
+                        Take a Break
+                    </button>
+                </article>
+
+                <article class="card">
+                    <div class="emoji">💬</div>
+                    <h3>Talk It Out</h3>
+                    <p>
+                        Need a little support? Visit your MeloMind chatbot
+                        for a friendly, supportive conversation.
+                    </p>
+                    <a class="btn" href="chatbot.html" style="display:inline-block">
+                        Open Chatbot
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section id="breathingPanel" class="exercise-panel">
+            <h2>Let's Breathe Together 🌬️</h2>
+            <p style="margin-top:10px;color:var(--muted);font-size:14px;line-height:1.7">
+                Follow the prompts at your own comfortable pace. Stop if you feel dizzy
+                or uncomfortable, and return to your normal breathing.
+            </p>
+
+            <div class="breathing-circle" id="breathingCircle">
+                <span id="breathInstruction">Ready?</span>
+            </div>
+
+            <p id="breathCount">Take a comfortable breath.</p>
+            <p class="status-message" id="breathStatus" aria-live="polite"></p>
+
+            <button class="btn" id="breathStart" onclick="startBreathing()">
+                Begin Exercise
+            </button>
+            <button class="btn secondary" onclick="stopBreathing()">
+                Stop
+            </button>
+            <button class="btn secondary" onclick="closePanels()">
+                Close
+            </button>
+        </section>
+
+        <section id="moodPanel" class="exercise-panel">
+            <h2>How Are You Feeling? 💗</h2>
+            <p style="margin-top:10px;color:var(--muted);font-size:14px">
+                Choose the feeling that best describes this moment.
+            </p>
+
+            <div class="mood-options" id="moodOptions">
+                <button class="mood-option" data-mood="Happy" onclick="selectMood(this)">
+                    <span class="face">😊</span><small>Happy</small>
+                </button>
+                <button class="mood-option" data-mood="Calm" onclick="selectMood(this)">
+                    <span class="face">😌</span><small>Calm</small>
+                </button>
+                <button class="mood-option" data-mood="Okay" onclick="selectMood(this)">
+                    <span class="face">🙂</span><small>Okay</small>
+                </button>
+                <button class="mood-option" data-mood="Anxious" onclick="selectMood(this)">
+                    <span class="face">😟</span><small>Anxious</small>
+                </button>
+                <button class="mood-option" data-mood="Sad" onclick="selectMood(this)">
+                    <span class="face">😔</span><small>Sad</small>
+                </button>
+            </div>
+
+            <button class="btn" onclick="saveMood()">Save Check-In</button>
+            <p class="status-message" id="moodStatus" aria-live="polite"></p>
+
+            <div class="mood-history">
+                <h3 style="font-size:19px;margin-bottom:8px">Recent Check-Ins</h3>
+                <div id="moodHistory">
+                    <p style="font-size:13px;color:var(--muted)">
+                        Your saved check-ins will appear here on this device.
+                    </p>
+                </div>
+            </div>
+
+            <button class="btn secondary" style="margin-top:20px" onclick="closePanels()">
+                Close
+            </button>
+        </section>
+
+        <section id="selfCarePanel" class="exercise-panel show"></section>
+            <h2>Small Acts of Self-Care 🌸</h2>
+            <p style="margin:10px 0 20px;color:var(--muted);font-size:14px">
+                Tick the activities you complete. Choose just one if that is all you have energy for.
+            </p>
+
+            <div class="activity-list">
+                <div class="activity">
+                    <input type="checkbox" id="care1">
+                    <label for="care1"><strong>Drink some water 💧</strong>Give your body a little care.</label>
+                </div>
+                <div class="activity">
+                    <input type="checkbox" id="care2">
+                    <label for="care2"><strong>Stretch for a moment 🌿</strong>Move gently and release tension.</label>
+                </div>
+                <div class="activity">
+                    <input type="checkbox" id="care3">
+                    <label for="care3"><strong>Take a mindful pause 🌬️</strong>Let yourself slow down for a minute.</label>
+                </div>
+                <div class="activity">
+                    <input type="checkbox" id="care4">
+                    <label for="care4"><strong>Connect with someone 💌</strong>Send a message to someone you trust.</label>
+                </div>
+                <div class="activity">
+                    <input type="checkbox" id="care5">
+                    <label for="care5"><strong>Give yourself a kind thought 💜</strong>Speak to yourself with compassion.</label>
+                </div>
+            </div>
+
+            <p id="careProgress" class="status-message" aria-live="polite">
+                Every little step counts.
+            </p>
+
+            <button class="btn secondary" onclick="closePanels()">Close</button>
+        </section>
+
+        <section id="gratitudePanel" class="exercise-panel">
+            <h2>Your Gratitude Moment 📝</h2>
+            <p style="margin:10px 0 18px;color:var(--muted);font-size:14px;line-height:1.7">
+                What is one small thing you appreciate today? It could be a kind word,
+                a peaceful moment, or simply getting through a difficult day.
+            </p>
+
+            <textarea id="gratitudeInput" rows="4" maxlength="500"
+                placeholder="Today, I am grateful for..."
+                style="width:100%;padding:15px;border:1px solid #e4daf7;border-radius:15px;resize:vertical;font:14px 'DM Sans',sans-serif;outline-color:#9674cf;background:#fcfaff;color:var(--text)"></textarea>
+
+            <button class="btn" style="margin-top:15px" onclick="saveGratitude()">
+                Save My Note
+            </button>
+            <p id="gratitudeStatus" class="status-message" aria-live="polite"></p>
+
+            <div id="gratitudeHistory" style="text-align:left;margin-top:18px"></div>
+
+            <button class="btn secondary" style="margin-top:15px" onclick="closePanels()">
+                Close
+            </button>
+        </section>
+
+        <section id="relaxationPanel" class="exercise-panel">
+            <h2>Your Little Pause 🌿</h2>
+            <p style="margin:12px 0;color:var(--muted);line-height:1.8;font-size:14px">
+                Relax your shoulders. Unclench your jaw. Let your hands rest.
+                Notice the support beneath you. Look around and gently name three
+                things you can see. You do not have to solve everything right now.
+            </p>
+            <h3 id="relaxTimer" style="font-family:'DM Sans',sans-serif;font-size:32px;margin:20px">
+                01:00
+            </h3>
+            <p id="relaxStatus" class="status-message" aria-live="polite">
+                Your minute starts when you're ready.
+            </p>
+            <button class="btn" id="relaxStart" onclick="startRelaxationTimer()">
+                Start My Minute
+            </button>
+            <button class="btn secondary" onclick="stopRelaxationTimer()">
+                Stop
+            </button>
+            <button class="btn secondary" onclick="closePanels()">
+                Close
+            </button>
+        </section>
+
+        <section class="quote">
+            <div class="quote-mark">✧</div>
+            <p id="dailyQuote">You do not have to do it all today. Just take the next gentle step.</p>
+            <small>A little reminder from MeloMind 💜</small>
+            <div style="margin-top:18px">
+                <button class="btn secondary" onclick="newQuote()">Another Reminder ✨</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Made with 💜 by MeloMind · Your well-being matters.
+        <br><br>
+        This toolkit offers general self-care activities and is not a substitute for professional mental health care.
+    </footer>
+
+    <script>
+        const STORAGE_KEYS = {
+            moods: "melomind_wellness_moods",
+            gratitude: "melomind_wellness_gratitude"
+        };
+
+        let selectedMood = "";
+        let breathingTimer = null;
+        let relaxationTimer = null;
+        let breathingRun = 0;
+        let relaxationSeconds = 60;
+
+        function openPanel(id) {
+            stopBreathing();
+            stopRelaxationTimer();
+
+            document.querySelectorAll(".exercise-panel").forEach(panel => {
+                panel.classList.remove("show");
+            });
+
+            const panel = document.getElementById(id);
+            panel.classList.add("show");
+
+            if (id === "moodPanel") renderMoods();
+            if (id === "gratitudePanel") renderGratitude();
+
+            panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function closePanels() {
+            stopBreathing();
+            stopRelaxationTimer();
+
+            document.querySelectorAll(".exercise-panel").forEach(panel => {
+                panel.classList.remove("show");
+            });
+        }
+
+        // Breathing exercise: gentle 4-second inhale and 6-second exhale.
+        function startBreathing() {
+            stopBreathing();
+
+            const circle = document.getElementById("breathingCircle");
+            const instruction = document.getElementById("breathInstruction");
+            const count = document.getElementById("breathCount");
+            const status = document.getElementById("breathStatus");
+            const button = document.getElementById("breathStart");
+
+            breathingRun++;
+            const thisRun = breathingRun;
+            let phase = 0;
+            let remaining = 4;
+
+            button.textContent = "Restart Exercise";
+            status.textContent = "Follow your own comfortable pace.";
+
+            function tick() {
+                if (thisRun !== breathingRun) return;
+
+                if (phase === 0) {
+                    instruction.textContent = "Breathe in";
+                    circle.classList.add("expand");
+                    remaining = 4;
+                } else {
+                    instruction.textContent = "Breathe out";
+                    circle.classList.remove("expand");
+                    remaining = 6;
+                }
+
+                count.textContent = remaining + " seconds";
+
+                const started = Date.now();
+
+                function countdown() {
+                    if (thisRun !== breathingRun) return;
+
+                    const elapsed = Math.floor((Date.now() - started) / 1000);
+                    const left = remaining - elapsed;
+
+                    if (left <= 0) {
+                        phase = phase === 0 ? 1 : 0;
+                        breathingTimer = setTimeout(tick, 0);
+                    } else {
+                        count.textContent = left + " seconds";
+                        breathingTimer = setTimeout(countdown, 200);
+                    }
+                }
+
+                breathingTimer = setTimeout(countdown, 200);
+            }
+
+            tick();
+        }
+
+        function stopBreathing() {
+            breathingRun++;
+            clearTimeout(breathingTimer);
+            breathingTimer = null;
+
+            const circle = document.getElementById("breathingCircle");
+            if (circle) circle.classList.remove("expand");
+
+            const instruction = document.getElementById("breathInstruction");
+            const count = document.getElementById("breathCount");
+
+            if (instruction) instruction.textContent = "Ready?";
+            if (count) count.textContent = "Take a comfortable breath.";
+        }
+
+        // Mood tracker
+        function selectMood(button) {
+            document.querySelectorAll(".mood-option").forEach(option => {
+                option.classList.remove("selected");
+            });
+
+            button.classList.add("selected");
+            selectedMood = button.dataset.mood;
+            document.getElementById("moodStatus").textContent =
+                "You've selected " + selectedMood + ". Save when you're ready.";
+        }
+
+        function getMoods() {
+            try {
+                const data = JSON.parse(localStorage.getItem(STORAGE_KEYS.moods) || "[]");
+                return Array.isArray(data) ? data : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveMood() {
+            if (!selectedMood) {
+                document.getElementById("moodStatus").textContent =
+                    "Choose a mood first. There is no wrong answer.";
+                return;
+            }
+
+            const moods = getMoods();
+            moods.unshift({
+                mood: selectedMood,
+                date: new Date().toLocaleString()
+            });
+
+            try {
+                localStorage.setItem(
+                    STORAGE_KEYS.moods,
+                    JSON.stringify(moods.slice(0, 20))
+                );
+
+                document.getElementById("moodStatus").textContent =
+                    "Your check-in has been saved on this device. Thank you for checking in. 💜";
+
+                renderMoods();
+            } catch {
+                document.getElementById("moodStatus").textContent =
+                    "Your browser could not save this check-in. Check your browser storage settings.";
+            }
+        }
+
+        function renderMoods() {
+            const history = document.getElementById("moodHistory");
+            const moods = getMoods();
+
+            if (!moods.length) {
+                history.innerHTML =
+                    '<p style="font-size:13px;color:var(--muted)">No check-ins yet. Your first check-in can be a small step toward understanding yourself.</p>';
+                return;
+            }
+
+            const faces = {
+                Happy: "😊",
+                Calm: "😌",
+                Okay: "🙂",
+                Anxious: "😟",
+                Sad: "😔"
+            };
+
+            history.replaceChildren();
+
+            moods.slice(0, 7).forEach(entry => {
+                const row = document.createElement("div");
+                row.className = "mood-entry";
+
+                const moodText = document.createElement("strong");
+                moodText.textContent = (faces[entry.mood] || "💜") + " " + entry.mood;
+
+                const dateText = document.createElement("span");
+                dateText.textContent = entry.date;
+
+                row.append(moodText, dateText);
+                history.appendChild(row);
+            });
+        }
+
+        // Self-care checklist
+        document.querySelectorAll('.activity input[type="checkbox"]').forEach(input => {
+            input.addEventListener("change", updateCareProgress);
+        });
+
+        function updateCareProgress() {
+            const boxes = [...document.querySelectorAll('.activity input[type="checkbox"]')];
+            const checked = boxes.filter(box => box.checked).length;
+
+            const message = checked === 0
+                ? "Every little step counts."
+                : checked === boxes.length
+                    ? "Wonderful! You made space for yourself today. 💜"
+                    : checked + " of " + boxes.length + " small acts completed. Keep going gently!";
+
+            document.getElementById("careProgress").textContent = message;
+        }
+
+        // Gratitude notes
+        function getGratitude() {
+            try {
+                const data = JSON.parse(localStorage.getItem(STORAGE_KEYS.gratitude) || "[]");
+                return Array.isArray(data) ? data : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveGratitude() {
+            const input = document.getElementById("gratitudeInput");
+            const note = input.value.trim();
+            const status = document.getElementById("gratitudeStatus");
+
+            if (!note) {
+                status.textContent = "Write a small thought before saving.";
+                return;
+            }
+
+            const notes = getGratitude();
+            notes.unshift({
+                note,
+                date: new Date().toLocaleString()
+            });
+
+            try {
+                localStorage.setItem(
+                    STORAGE_KEYS.gratitude,
+                    JSON.stringify(notes.slice(0, 20))
+                );
+
+                input.value = "";
+                status.textContent = "Your gratitude note is saved on this device. ✨";
+                renderGratitude();
+            } catch {
+                status.textContent = "Your browser could not save this note. Check your browser storage settings.";
+            }
+        }
+
+        function renderGratitude() {
+            const container = document.getElementById("gratitudeHistory");
+            container.replaceChildren();
+
+            getGratitude().slice(0, 5).forEach(entry => {
+                const card = document.createElement("div");
+                card.style.cssText =
+                    "background:#faf8ff;border-radius:14px;padding:15px;margin-bottom:10px";
+
+                const note = document.createElement("p");
+                note.style.cssText =
+                    "font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere";
+                note.textContent = entry.note;
+
+                const date = document.createElement("small");
+                date.style.cssText = "display:block;margin-top:8px;color:#8d829e";
+                date.textContent = entry.date;
+
+                card.append(note, date);
+                container.appendChild(card);
+            });
+        }
+
+        // One-minute relaxation break
+        function startRelaxation() {
+            openPanel("relaxationPanel");
+        }
+
+        function startRelaxationTimer() {
+            stopRelaxationTimer();
+
+            relaxationSeconds = 60;
+            const timer = document.getElementById("relaxTimer");
+            const status = document.getElementById("relaxStatus");
+            const button = document.getElementById("relaxStart");
+
+            button.textContent = "Restart My Minute";
+            status.textContent = "You are giving yourself a moment to pause.";
+
+            function update() {
+                const minutes = Math.floor(relaxationSeconds / 60);
+                const seconds = relaxationSeconds % 60;
+
+                timer.textContent =
+                    String(minutes).padStart(2, "0") + ":" +
+                    String(seconds).padStart(2, "0");
+
+                if (relaxationSeconds <= 0) {
+                    clearInterval(relaxationTimer);
+                    relaxationTimer = null;
+                    status.textContent = "Your minute is complete. Take the rest of your day one step at a time. 💜";
+                    button.textContent = "Start Another Minute";
+                    return;
+                }
+
+                relaxationSeconds--;
+            }
+
+            update();
+            relaxationTimer = setInterval(update, 1000);
+        }
+
+        function stopRelaxationTimer() {
+            clearInterval(relaxationTimer);
+            relaxationTimer = null;
+        }
+
+        // Positive reminders
+        const quotes = [
+            "You do not have to do it all today. Just take the next gentle step.",
+            "Rest is not a reward. You deserve it simply because you are human.",
+            "Progress can be quiet, slow, and still meaningful.",
+            "You are allowed to begin again, as many times as you need.",
+            "Be patient with yourself. You are learning as you go.",
+            "Small moments of peace are worth making room for.",
+            "You deserve the kindness you so freely give to others.",
+            "One difficult moment does not define your whole story."
+        ];
+
+        let lastQuote = 0;
+
+        function newQuote() {
+            let next = Math.floor(Math.random() * quotes.length);
+
+            if (quotes.length > 1) {
+                while (next === lastQuote) {
+                    next = Math.floor(Math.random() * quotes.length);
+                }
+            }
+
+            lastQuote = next;
+            document.getElementById("dailyQuote").textContent = quotes[next];
+        }
+
+        // Initialize saved items
+        renderMoods();
+        renderGratitude();
+    </script>
+</body>
+</html>

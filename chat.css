@@ -1,0 +1,2208 @@
+/* ==========================================
+   MELOMIND — LAVENDER CHATBOT DESIGN
+========================================== */
+
+:root {
+
+    --lavender: #bda2ff;
+
+    --lavender-light: #eee7ff;
+
+    --lavender-soft: #f7f3ff;
+
+    --purple: #6841c7;
+
+    --purple-dark: #40218a;
+
+    --text: #5742a0;
+
+    --text-light: #8e81c3;
+
+    --white: #ffffff;
+
+    --border: rgba(178, 150, 255, 0.30);
+
+}
+
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    font-family: "DM Sans", sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            ellipse at 10% 25%,
+            rgba(194, 168, 255, 0.32),
+            transparent 40%
+        ),
+
+        radial-gradient(
+            ellipse at 90% 75%,
+            rgba(201, 180, 255, 0.35),
+            transparent 42%
+        ),
+
+        linear-gradient(
+            120deg,
+            #f0eaff 0%,
+            #faf8ff 48%,
+            #eee6ff 100%
+        );
+
+}
+
+
+/* ==========================================
+   BACKGROUND DECORATIONS
+========================================== */
+
+.background-decoration {
+
+    position: fixed;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    border-radius: 50%;
+
+}
+
+
+.decoration-left {
+
+    width: 430px;
+
+    height: 430px;
+
+    left: -250px;
+
+    top: 180px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(190, 163, 255, 0.25),
+            rgba(190, 163, 255, 0.04) 70%,
+            transparent
+        );
+
+}
+
+
+.decoration-right {
+
+    width: 500px;
+
+    height: 500px;
+
+    right: -310px;
+
+    bottom: -130px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(190, 163, 255, 0.25),
+            rgba(190, 163, 255, 0.03) 70%,
+            transparent
+        );
+
+}
+
+
+.flower {
+
+    position: fixed;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    color: #9470e7;
+
+    opacity: 0.62;
+
+    font-size: 35px;
+
+    filter: drop-shadow(
+        0 5px 12px rgba(111, 71, 196, 0.15)
+    );
+
+}
+
+
+.flower-one {
+
+    left: 12px;
+
+    top: 30%;
+
+    transform: rotate(-25deg);
+
+}
+
+
+.flower-two {
+
+    right: 30px;
+
+    top: 36%;
+
+    transform: rotate(24deg);
+
+}
+
+
+.flower-three {
+
+    left: 65px;
+
+    bottom: 13%;
+
+    transform: rotate(15deg);
+
+}
+
+
+.flower-four {
+
+    right: 85px;
+
+    bottom: 9%;
+
+    transform: rotate(-18deg);
+
+}
+
+
+.floating-heart {
+
+    position: fixed;
+
+    z-index: -1;
+
+    color: #a887f0;
+
+    font-size: 35px;
+
+    pointer-events: none;
+
+}
+
+
+.heart-one {
+
+    top: 20%;
+
+    right: 9%;
+
+}
+
+
+.heart-two {
+
+    left: 3%;
+
+    top: 45%;
+
+}
+
+
+
+/* ==========================================
+   NAVIGATION BAR
+========================================== */
+
+.navbar {
+
+    width: min(1308px, calc(100% - 60px));
+
+    min-height: 76px;
+
+    margin: 30px auto 0;
+
+    padding: 10px 27px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    background: rgba(255, 255, 255, 0.82);
+
+    border: 1px solid rgba(255, 255, 255, 0.95);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 45px rgba(109, 76, 180, 0.10);
+
+    backdrop-filter: blur(20px);
+
+}
+
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    text-decoration: none;
+
+    flex-shrink: 0;
+
+}
+
+
+.brand-icon {
+
+    width: 49px;
+
+    height: 49px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 16px;
+
+    color: #7447d6;
+
+    background: #e9ddff;
+
+    font-size: 23px;
+
+}
+
+
+.brand-name {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: var(--purple-dark);
+
+    letter-spacing: -0.7px;
+
+}
+
+
+.navigation {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+.navigation a {
+
+    padding: 15px 20px;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: #796b9e;
+
+    border-radius: 19px;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+
+}
+
+
+.navigation a:hover,
+.navigation a.active {
+
+    color: #5631b7;
+
+    background: #eee5ff;
+
+}
+
+
+.talk-button {
+
+    padding: 15px 27px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            110deg,
+            #7145cc,
+            #8956dd
+        );
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    border-radius: 30px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 9px 22px rgba(111, 67, 200, 0.22);
+
+    transition: transform 0.2s ease;
+
+}
+
+
+.talk-button:hover {
+
+    transform: translateY(-2px);
+
+}
+
+
+
+/* ==========================================
+   MAIN CHAT LAYOUT
+========================================== */
+
+.main-container {
+
+    width: 100%;
+
+    min-height: calc(100vh - 125px);
+
+    padding: 45px 25px 35px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+}
+
+
+.chat-card {
+    position: relative;
+    z-index: 2;
+
+    width: min(1050px, 94vw);
+    min-height: 740px;
+
+    padding: 26px 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.94),
+        rgba(247, 242, 255, 0.92)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+
+    box-shadow:
+        0 25px 70px rgba(108, 75, 177, 0.18),
+        0 0 40px rgba(194, 168, 255, 0.12);
+
+    backdrop-filter: blur(20px);
+
+
+
+/* ==========================================
+   CHAT HEADER
+========================================== */
+
+.chat-header {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 0 7px 18px;
+
+}
+
+
+.robot-avatar {
+
+    position: relative;
+
+    width: 105px;
+
+    height: 105px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #ffffff 20%,
+            #e7dcff 75%,
+            #d5c2ff 100%
+        );
+
+    border: 1px solid rgba(177, 145, 255, 0.22);
+
+    box-shadow:
+        inset 0 0 20px rgba(161, 127, 235, 0.18);
+
+}
+
+
+.robot-antenna {
+
+    position: absolute;
+
+    width: 4px;
+
+    height: 13px;
+
+    top: 7px;
+
+    background: #9b79eb;
+
+    border-radius: 5px;
+
+}
+
+
+.robot-antenna::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 9px;
+
+    height: 9px;
+
+    top: -5px;
+
+    left: -2.5px;
+
+    border-radius: 50%;
+
+    background: #a98af3;
+
+}
+
+
+.robot-head {
+
+    position: relative;
+
+    width: 66px;
+
+    height: 57px;
+
+    margin-top: 12px;
+
+    padding: 5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #d7cbff
+        );
+
+    border: 2px solid #d3c1ff;
+
+    border-radius: 20px 20px 23px 23px;
+
+    box-shadow:
+        0 5px 12px rgba(101, 65, 182, 0.15);
+
+}
+
+
+.robot-face {
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 13px;
+
+    position: relative;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #21163f,
+            #3c236f
+        );
+
+}
+
+
+.robot-eye {
+
+    width: 8px;
+
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #e9ddff;
+
+    box-shadow:
+        0 0 8px rgba(220, 196, 255, 0.85);
+
+}
+
+
+.robot-smile {
+
+    position: absolute;
+
+    width: 13px;
+
+    height: 6px;
+
+    left: 50%;
+
+    bottom: 9px;
+
+    transform: translateX(-50%);
+
+    border-bottom: 2px solid #d9c9ff;
+
+    border-radius: 50%;
+
+}
+
+
+.robot-ear {
+
+    position: absolute;
+
+    top: 16px;
+
+    width: 7px;
+
+    height: 19px;
+
+    background: #c7b2ff;
+
+    border-radius: 5px;
+
+}
+
+
+.left-ear {
+
+    left: -7px;
+
+}
+
+
+.right-ear {
+
+    right: -7px;
+
+}
+
+
+.robot-body {
+
+    width: 35px;
+
+    height: 22px;
+
+    margin-top: -1px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 12px 12px 7px 7px;
+
+    background:
+        linear-gradient(
+            145deg,
+            white,
+            #e4d7ff
+        );
+
+    border: 1px solid #d6c5ff;
+
+}
+
+
+.robot-heart {
+
+    color: #a77af2;
+
+    font-size: 14px;
+
+}
+
+
+.chat-brand {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+
+.chat-brand h1 {
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 29px;
+
+    font-weight: 700;
+
+    color: #4c2ba1;
+
+    margin-bottom: 5px;
+
+}
+
+
+.chat-brand h1 span {
+
+    color: #986be9;
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 21px;
+
+}
+
+
+.chat-brand p {
+
+    font-size: 15px;
+
+    color: #8477b5;
+
+}
+
+
+.header-message {
+
+    padding: 15px 22px;
+
+    min-width: 145px;
+
+    text-align: center;
+
+    color: #7150c3;
+
+    background: #eee5ff;
+
+    border-radius: 24px;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+}
+
+
+.header-message span {
+
+    color: #8a58df;
+
+}
+
+
+
+/* ==========================================
+   CONVERSATION AREA
+========================================== */
+
+.conversation-area {
+    flex: 1;
+
+    min-height: 390px;
+    max-height: 470px;
+
+    overflow-y: auto;
+
+    padding: 28px 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    background: rgba(255, 255, 255, 0.78);
+
+    border: 1px solid rgba(224, 214, 255, 0.65);
+    border-radius: 25px;
+}
+
+
+.conversation-area::-webkit-scrollbar {
+
+    width: 6px;
+
+}
+
+
+.conversation-area::-webkit-scrollbar-thumb {
+
+    background: #d2c0ff;
+
+    border-radius: 10px;
+
+}
+
+
+.message-row {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 13px;
+
+    width: 100%;
+
+}
+
+
+.bot-row {
+
+    justify-content: flex-start;
+
+}
+
+
+.user-row {
+
+    justify-content: flex-end;
+
+}
+
+
+.mini-avatar {
+
+    width: 43px;
+
+    height: 43px;
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #e4d7ff
+        );
+
+    border: 1px solid #dfd1ff;
+
+    border-radius: 50%;
+
+}
+
+
+.mini-face {
+
+    width: 28px;
+
+    height: 23px;
+
+    display: grid;
+
+    place-items: center;
+
+    color: #eee3ff;
+
+    font-size: 13px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #241743,
+            #4c2c81
+        );
+
+    border-radius: 9px;
+
+}
+
+
+.message-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    max-width: 76%;
+
+    min-width: 0;
+
+}
+
+
+.user-row .message-content {
+
+    align-items: flex-end;
+
+}
+
+
+.message-bubble {
+
+    padding: 13px 17px;
+
+    font-size: 14px;
+
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+
+    border-radius: 19px;
+
+}
+
+
+.message-bubble p {
+
+    margin: 0;
+
+}
+
+
+.message-bubble .greeting {
+
+    font-weight: 600;
+
+    margin-bottom: 2px;
+
+}
+
+
+.bot-bubble {
+
+    color: #6248b6;
+
+    background:
+        linear-gradient(
+            120deg,
+            #eee7ff,
+            #f0ebff
+        );
+
+    border-top-left-radius: 5px;
+
+}
+
+
+.user-bubble {
+
+    color: #5e40ad;
+
+    background:
+        linear-gradient(
+            120deg,
+            #e5d8ff,
+            #f0e6ff
+        );
+
+    border-top-right-radius: 5px;
+
+}
+
+
+.message-time {
+
+    margin: 6px 4px 0;
+
+    color: #a397cc;
+
+    font-size: 11px;
+
+}
+
+
+.typing-indicator {
+
+    align-self: flex-start;
+
+    margin-left: 55px;
+
+    color: #8b79bd;
+
+    font-size: 12px;
+
+    font-style: italic;
+
+}
+
+
+
+/* ==========================================
+   MESSAGE INPUT
+========================================== */
+
+.message-form {
+
+    margin-top: 16px;
+
+    padding: 9px;
+
+    border: 1px solid #e0d5ff;
+
+    border-radius: 27px;
+
+    background: rgba(245, 241, 255, 0.88);
+
+}
+
+
+.input-wrapper {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+
+#message-input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    height: 52px;
+
+    padding: 0 8px;
+
+    outline: none;
+
+    border: 1px solid #e6ddff;
+
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    color: #51349d;
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 14px;
+
+}
+
+
+#message-input::placeholder {
+
+    color: #a59acb;
+
+}
+
+
+#message-input:focus {
+
+    border-color: #b69af8;
+
+    box-shadow:
+        0 0 0 3px rgba(181, 151, 250, 0.12);
+
+}
+
+
+.emoji-button {
+
+    width: 40px;
+
+    height: 40px;
+
+    flex-shrink: 0;
+
+    color: #9276dc;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 25px;
+
+}
+
+
+.send-button {
+
+    width: 51px;
+
+    height: 51px;
+
+    flex-shrink: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            145deg,
+            #8d63e5,
+            #6840c1
+        );
+
+    box-shadow:
+        0 6px 15px rgba(105, 64, 193, 0.20);
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+
+}
+
+
+.send-button:hover {
+
+    transform: scale(1.05);
+
+}
+
+
+.send-button:disabled {
+
+    opacity: 0.6;
+
+    cursor: wait;
+
+}
+
+
+
+/* ==========================================
+   WELLNESS NAVIGATION BUTTONS
+========================================== */
+
+
+/* =========================================
+   MELOMIND — FLOATING WELLNESS BUTTONS
+========================================= */
+
+.wellness-buttons {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 190px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    z-index: 20;
+}
+
+/* Shared button design */
+.wellness-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 66px;
+    width: 100%;
+    padding: 12px 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+
+    text-decoration: none;
+    color: #56358e;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    box-shadow:
+        0 9px 20px rgba(99, 66, 161, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease;
+}
+
+/* Soft decorative glow */
+.wellness-button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 85px;
+    height: 85px;
+    right: -30px;
+    top: -35px;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+}
+
+/* Subtle shine across the button */
+.wellness-button::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+
+    border-radius: 20px 0 0 20px;
+    background: currentColor;
+    opacity: 0.65;
+}
+
+/* Individual colours */
+.gesture-button {
+    color: #6441b5;
+    background: linear-gradient(
+        135deg,
+        #f0e5ff,
+        #dcd0ff 65%,
+        #e9ddff
+    );
+}
+
+.selfcare-button {
+    color: #92509c;
+    background: linear-gradient(
+        135deg,
+        #fff0fa,
+        #f1d9ff 65%,
+        #fceaff
+    );
+}
+
+.mood-button {
+    color: #6550b5;
+    background: linear-gradient(
+        135deg,
+        #e8edff,
+        #dcdfff 65%,
+        #f0e5ff
+    );
+}
+
+/* Icon badge */
+.button-icon {
+    flex: 0 0 35px;
+
+    width: 35px;
+    height: 35px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.75);
+
+    font-size: 20px;
+    box-shadow:
+        0 3px 9px rgba(90, 57, 145, 0.08);
+}
+
+/* Keep labels readable */
+.wellness-button > span:nth-child(2) {
+    flex: 1;
+}
+
+/* Arrow badge */
+.wellness-button .arrow {
+    flex-shrink: 0;
+
+    width: 23px;
+    height: 23px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.65);
+
+    font-size: 15px;
+
+    transition: transform 220ms ease;
+}
+
+/* Elegant floating hover effect */
+.wellness-button:hover {
+    transform: translate(-5px, -3px);
+
+    border-color: rgba(255, 255, 255, 1);
+
+    box-shadow:
+        0 15px 30px rgba(99, 66, 161, 0.20),
+        0 0 0 4px rgba(255, 255, 255, 0.22);
+}
+
+.wellness-button:hover .arrow {
+    transform: translateX(3px);
+}
+
+/* Visible keyboard focus */
+.wellness-button:focus-visible {
+    outline: 3px solid #8c65db;
+    outline-offset: 4px;
+}
+
+/* Smaller screens */
+@media (max-width: 1200px) {
+    .wellness-buttons {
+        position: static;
+        transform: none;
+
+        width: min(620px, 100%);
+        margin: 16px auto;
+
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .wellness-button {
+        flex: 1 1 165px;
+        width: auto;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .wellness-button,
+    .wellness-button .arrow {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (min-width: 1500px) {
+
+    .chat-card {
+
+        width: 945px;
+
+        min-height: 700px;
+
+    }
+
+}
+
+
+@media (max-width: 1050px) {
+
+    .navbar {
+
+        width: calc(100% - 35px);
+
+        gap: 12px;
+
+        padding: 10px 16px;
+
+    }
+
+
+    .brand-name {
+
+        font-size: 25px;
+
+    }
+
+
+    .navigation {
+
+        gap: 2px;
+
+    }
+
+
+    .navigation a {
+
+        padding: 13px 12px;
+
+        font-size: 13px;
+
+    }
+
+
+    .talk-button {
+
+        padding: 13px 17px;
+
+        font-size: 13px;
+
+    }
+
+
+    .main-container {
+
+        padding-top: 35px;
+
+    }
+
+
+    .chat-card {
+
+        width: min(850px, 100%);
+
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .navbar {
+
+        margin-top: 15px;
+
+        width: calc(100% - 24px);
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        border-radius: 20px;
+
+    }
+
+
+    .brand {
+
+        margin-right: auto;
+
+    }
+
+
+    .brand-name {
+
+        font-size: 23px;
+
+    }
+
+
+    .brand-icon {
+
+        width: 40px;
+
+        height: 40px;
+
+    }
+
+
+    .talk-button {
+
+        padding: 11px 15px;
+
+    }
+
+
+    .navigation {
+
+        order: 3;
+
+        width: 100%;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    .navigation a {
+
+        padding: 10px 12px;
+
+        font-size: 12px;
+
+    }
+
+
+    .main-container {
+
+        padding: 25px 12px;
+
+        align-items: flex-start;
+
+    }
+
+
+    .chat-card {
+
+        min-height: 650px;
+
+        padding: 15px 12px;
+
+        border-radius: 23px;
+
+    }
+
+
+    .chat-header {
+
+        gap: 11px;
+
+        padding: 0 2px 16px;
+
+    }
+
+    .chat-brand h1 {
+
+        font-size: 21px;
+
+    }
+
+
+    .chat-brand p {
+
+        font-size: 11px;
+
+        line-height: 1.5;
+
+    }
+
+
+    .header-message {
+
+        min-width: 0;
+
+        padding: 10px;
+
+        font-size: 10px;
+
+        line-height: 1.6;
+
+    }
+
+
+    .conversation-area {
+
+        min-height: 350px;
+
+        padding: 17px 10px;
+
+        gap: 17px;
+
+    }
+
+
+    .mini-avatar {
+
+        width: 32px;
+
+        height: 32px;
+
+    }
+
+
+    .mini-face {
+
+        width: 23px;
+
+        height: 19px;
+
+        font-size: 11px;
+
+    }
+
+
+    .message-row {
+
+        gap: 8px;
+
+    }
+
+
+    .message-content {
+
+        max-width: 85%;
+
+    }
+
+
+    .message-bubble {
+
+        padding: 11px;
+
+        font-size: 12px;
+
+    }
+
+
+    .message-form {
+
+        padding: 6px;
+
+    }
+
+
+    #message-input {
+
+        height: 44px;
+
+        font-size: 12px;
+
+    }
+
+
+    .send-button {
+
+        width: 43px;
+
+        height: 43px;
+
+    }
+
+
+    .wellness-buttons {
+
+        grid-template-columns: 1fr;
+
+        gap: 9px;
+
+    }
+
+
+    .wellness-button {
+
+        min-height: 49px;
+
+        justify-content: space-between;
+
+        padding: 10px 18px;
+
+        font-size: 13px;
+
+    }
+
+
+    .flower {
+
+        font-size: 24px;
+
+    }
+
+}
+.main-container {
+    position: relative;
+
+    min-height: calc(100vh - 125px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 25px;
+}
+
+.side-robot {
+    position: absolute;
+
+    right: max(15px, calc((100vw - 1500px) / 2));
+    bottom: 45px;
+
+    width: 220px;
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+
+.side-robot img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    -webkit-mask-image: radial-gradient(
+        ellipse 68% 68% at center,
+        #000 35%,
+        rgba(0, 0, 0, 0.9) 55%,
+        transparent 78%
+    );
+
+    mask-image: radial-gradient(
+        ellipse 68% 68% at center,
+        #000 35%,
+        rgba(0, 0, 0, 0.9) 55%,
+        transparent 78%
+    );
+
+    filter: drop-shadow(
+        0 12px 20px rgba(117, 83, 190, 0.12)
+    );
+}
+
+
+@media (max-width: 1250px) {
+    .side-robot {
+        display: none;
+    }
+
+    .chat-card {
+        width: min(1050px, 96vw);
+    }
+}
+.robot-avatar {
+    width: 105px;
+    height: 105px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    background: #eee5ff;
+
+    box-shadow:
+        0 5px 18px rgba(108, 75, 177, 0.15);
+}
+
+.robot-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 85% 60%,
+            rgba(196, 169, 255, 0.48),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 12% 25%,
+            rgba(207, 187, 255, 0.42),
+            transparent 42%
+        ),
+        linear-gradient(
+            125deg,
+            #eee5ff 0%,
+            #faf7ff 48%,
+            #eee6ff 100%
+        );
+}
+
+/* Keep the chatbot visible without scrolling the webpage */
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.navbar {
+    margin-top: 12px;
+}
+
+.main-container {
+    height: calc(100vh - 100px);
+    min-height: 0;
+    padding: 12px 20px;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.chat-card {
+    width: min(1050px, 96vw);
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
+    padding: 18px 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    flex-shrink: 0;
+    padding-bottom: 12px;
+}
+
+.conversation-area {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+}
+
+.message-form {
+    flex-shrink: 0;
+    margin-top: 10px;
+}
+
+.wellness-buttons {
+    flex-shrink: 0;
+    margin-top: 10px;
+}
+
+@media (max-height: 650px) {
+    .main-container {
+        height: auto;
+        min-height: calc(100vh - 100px);
+    }
+
+    .chat-card {
+        min-height: 540px;
+    }
+}
+
+@media (max-width: 650px) {
+    .main-container {
+        height: auto;
+        min-height: calc(100vh - 100px);
+        padding: 15px 10px;
+    }
+
+    .chat-card {
+        height: auto;
+        min-height: 650px;
+        max-height: none;
+    }
+
+    .conversation-area {
+        min-height: 300px;
+        max-height: 420px;
+    }
+}
+/* ==================================
+   MELOMIND LIVE MOOD COMPANION
+================================== */
+
+.side-robot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.side-robot-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.mood-companion {
+    width: min(280px, 100%);
+    box-sizing: border-box;
+    padding: 17px;
+    border-radius: 22px;
+
+    color: #ffffff;
+    background: linear-gradient(
+        150deg,
+        #38205f 0%,
+        #51317e 58%,
+        #69449a 100%
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+
+    box-shadow:
+        0 14px 32px rgba(48, 25, 83, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.mood-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 16px;
+}
+
+.mood-heart {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+
+    color: #ffffff;
+    font-size: 21px;
+    background: linear-gradient(135deg, #a67be8, #8051c3);
+    box-shadow: 0 5px 14px rgba(15, 5, 40, 0.2);
+}
+
+.mood-panel-heading h2 {
+    margin: 0 0 4px;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.mood-panel-heading p {
+    margin: 0;
+    color: #e0d2f5;
+    font-size: 11px;
+}
+
+.mood-question {
+    margin: 0 0 12px;
+    color: #f4edff;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.mood-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.mood-option {
+    min-width: 0;
+    padding: 9px 5px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+
+    color: #f9f5ff;
+    background: rgba(255, 255, 255, 0.09);
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.mood-option span {
+    margin-right: 4px;
+    color: #e1caff;
+    font-size: 15px;
+}
+
+.mood-option:hover {
+    background: rgba(255, 255, 255, 0.17);
+    transform: translateY(-2px);
+}
+
+.mood-option.selected {
+    color: #38205f;
+    background: #e9d9ff;
+    border-color: #ffffff;
+}
+
+.mood-option.selected span {
+    color: #56318e;
+}
+
+.mood-suggestion {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 14px;
+    padding: 11px;
+    border-radius: 13px;
+
+    background: rgba(20, 8, 48, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.suggestion-icon {
+    color: #e5caff;
+    font-size: 17px;
+}
+
+.mood-suggestion p {
+    margin: 0;
+    color: #f2eaff;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.mood-history {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    color: #e2d5f4;
+    font-size: 11px;
+}
+
+.mood-history strong {
+    min-width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    font-size: 12px;
+}
+
+@media (max-width: 1200px) {
+    .mood-companion {
+        width: min(360px, 100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mood-option {
+        transition: none;
+    }
+}
+.mood-confirm-button {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 11px;
+
+    color: #38205f;
+    background: #eadbff;
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mood-confirm-button:hover {
+    background: #ffffff;
+}
+/* ==================================
+   MELOMIND ROBOT ACTION ANIMATIONS
+================================== */
+
+.robot-action-scene {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.side-robot-image {
+    display: block;
+    width: 100%;
+    max-width: 290px;
+    height: auto;
+    object-fit: contain;
+    transform-origin: center bottom;
+    animation: robot-listening 3.5s ease-in-out infinite;
+    transition: filter 0.4s ease;
+}
+
+/* Default: attentive listening */
+#side-robot.robot-listening .side-robot-image {
+    animation: robot-listening 3.5s ease-in-out infinite;
+}
+
+/* Happy: playful, gentle bounce */
+#side-robot.robot-happy .side-robot-image {
+    animation: robot-happy 0.8s ease-in-out 2;
+    filter: drop-shadow(0 8px 18px rgba(235, 174, 90, 0.25));
+}
+
+/* Calm: slow, soft movement */
+#side-robot.robot-calm .side-robot-image {
+    animation: robot-calm 4s ease-in-out infinite;
+    filter: drop-shadow(0 8px 18px rgba(153, 127, 226, 0.2));
+}
+
+/* Sad: gentle comforting lean */
+#side-robot.robot-sad .side-robot-image {
+    animation: robot-comfort 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 8px 18px rgba(117, 143, 210, 0.22));
+}
+
+/* Anxious: brief, subtle reassuring movement */
+#side-robot.robot-anxious .side-robot-image {
+    animation: robot-reassure 1.5s ease-in-out 2;
+}
+
+/* Overwhelmed: slow, grounding movement */
+#side-robot.robot-overwhelmed .side-robot-image {
+    animation: robot-grounding 4s ease-in-out infinite;
+    filter: drop-shadow(0 8px 18px rgba(161, 130, 225, 0.3));
+}
+
+/* Status label beneath the robot */
+.robot-action-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 10px 16px;
+    max-width: 90%;
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e7dcf7;
+    box-shadow: 0 6px 20px rgba(72, 44, 117, 0.1);
+
+    color: #55347e;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.robot-status-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #a17bdb;
+    box-shadow: 0 0 0 4px rgba(161, 123, 219, 0.13);
+}
+
+/* Animation definitions */
+@keyframes robot-listening {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes robot-happy {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    30% { transform: translateY(-12px) rotate(-2deg); }
+    60% { transform: translateY(-4px) rotate(2deg); }
+}
+
+@keyframes robot-calm {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.015); }
+}
+
+@keyframes robot-comfort {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(2px) rotate(-1.5deg); }
+}
+
+@keyframes robot-reassure {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    50% { transform: translateX(3px); }
+    75% { transform: translateX(-1px); }
+}
+
+@keyframes robot-grounding {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .side-robot-image,
+    #side-robot .side-robot-image {
+        animation: none !important;
+    }
+}
+}

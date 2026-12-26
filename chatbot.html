@@ -1,0 +1,1616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeloMind | Your Safe Space</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --purple: #6544d9;
+            --dark-purple: #39266f;
+            --light-purple: #eee8ff;
+            --text: #55468d;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark-purple);
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 15% 15%, #e1d7ff 0%, transparent 40%),
+                radial-gradient(ellipse at 85% 85%, #e7ddff 0%, transparent 42%),
+                linear-gradient(135deg, #faf8ff, #f2edff 55%, #fffaff);
+            overflow-x: hidden;
+        }
+
+        .decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            color: #b9a0ff;
+            opacity: .65;
+        }
+
+        .star-one { top: 15%; left: 3%; font-size: 35px; }
+        .star-two { top: 35%; right: 3%; font-size: 42px; }
+        .heart-one { top: 48%; left: 2%; font-size: 30px; }
+        .heart-two { top: 20%; right: 7%; font-size: 28px; }
+
+        .orb {
+            position: fixed;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: #d9c9ff;
+            opacity: .23;
+            filter: blur(3px);
+            z-index: -2;
+        }
+
+        .orb-left { left: -170px; top: 35%; }
+        .orb-right { right: -180px; bottom: 5%; }
+
+        /* NAVIGATION */
+
+        .navbar {
+            width: 92%;
+            max-width: 1500px;
+            min-height: 70px;
+            margin: 12px auto 22px;
+            padding: 12px 24px;
+            border: 1px solid rgba(255,255,255,.9);
+            border-radius: 24px;
+            background: rgba(255,255,255,.76);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 10px 35px rgba(107,75,190,.10);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--dark-purple);
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #f6f0ff, #d8c5ff);
+            border-radius: 14px;
+            font-size: 23px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .nav-links a {
+            color: #76699f;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            padding: 11px 15px;
+            border-radius: 13px;
+            transition: all .25s ease;
+        }
+
+        .nav-links a:hover {
+            color: #6544d9;
+            background: #f0eaff;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            color: white;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8564e9, #6040c8);
+            box-shadow: 0 5px 15px rgba(101,68,217,.22);
+        }
+
+        .nav-links a.gesture-link {
+            color: #6848b5;
+            background: linear-gradient(135deg, #f1eaff, #e6dcff);
+            border: 1px solid #dfd1ff;
+            font-weight: 700;
+        }
+
+        .nav-links a.gesture-link:hover {
+            color: white;
+            background: linear-gradient(135deg, #9677e9, #7655d0);
+        }
+
+        .nav-links a.wellness-link {
+            color: #548777;
+            background: #eaf7f1;
+            border: 1px solid #d5eee2;
+            font-weight: 700;
+        }
+
+        .nav-links a.wellness-link:hover {
+            color: white;
+            background: linear-gradient(135deg, #80bda8, #589985);
+        }
+
+        .get-started {
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #7757e9, #5030bf);
+            padding: 12px 23px;
+            border-radius: 30px;
+            font-size: 14px;
+            box-shadow: 0 5px 14px #8062d94a;
+            white-space: nowrap;
+        }
+
+        /* MAIN LAYOUT */
+
+        .main-layout {
+            width: 92%;
+            max-width: 1500px;
+            height: calc(100vh - 108px);
+            min-height: 570px;
+            max-height: 850px;
+            margin: 0 auto 16px;
+            display: grid;
+            grid-template-columns: minmax(205px, 275px) minmax(0, 1fr);
+            gap: 18px;
+        }
+
+        /* ROBOT PANEL */
+
+        .robot-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px 12px;
+            border-radius: 26px;
+            background: rgba(255,255,255,.32);
+        }
+
+        .robot-image {
+            width: 100%;
+            max-width: 235px;
+            max-height: 43%;
+            object-fit: contain;
+            border-radius: 24px;
+            filter: drop-shadow(0 12px 20px #8d6de52b);
+        }
+
+        .robot-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-top: 5px;
+        }
+
+        .online {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #8174b3;
+        }
+
+        .online span {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #25c98b;
+            margin-right: 6px;
+        }
+
+        .robot-description {
+            max-width: 220px;
+            margin: 18px 0;
+            color: #8274b4;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            width: 100%;
+            max-width: 215px;
+            margin-top: 5px;
+            text-align: left;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #7768a9;
+            font-size: 13px;
+        }
+
+        .feature-icon {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e9e0ff;
+            font-size: 17px;
+        }
+
+        /* CHAT + REMINDER AREA */
+
+        .chat-area {
+            min-width: 0;
+            min-height: 0;
+            height: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 185px;
+            gap: 15px;
+        }
+
+        /* CHAT CARD */
+
+        .chat-card {
+            min-width: 0;
+            min-height: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.95);
+            border-radius: 30px;
+            background: rgba(255,255,255,.87);
+            box-shadow: 0 20px 65px rgba(106,76,190,.13);
+            backdrop-filter: blur(20px);
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee8ff;
+            flex-shrink: 0;
+        }
+
+        .assistant-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .assistant-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #eee5ff, #d8c7ff);
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+            flex-shrink: 0;
+        }
+
+        .assistant-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+        }
+
+        .assistant-status {
+            color: #8a7db4;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .favorite {
+            font-size: 29px;
+            color: #8e73ee;
+        }
+
+        .clear-history-button {
+            border: 1px solid #e5d9ff;
+            background: #faf7ff;
+            color: #7654d1;
+            padding: 9px 13px;
+            border-radius: 20px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .clear-history-button:hover {
+            background: #eee6ff;
+        }
+
+        .clear-history-button:disabled {
+            opacity: .5;
+            cursor: wait;
+        }
+
+        /* MESSAGES */
+
+        .messages {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 24px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            max-width: 85%;
+            animation: appear .25s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(7px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            background: #eee6ff;
+            font-size: 20px;
+        }
+
+        .message-content {
+            min-width: 0;
+        }
+
+        .bubble {
+            padding: 14px 18px;
+            border-radius: 8px 22px 22px 22px;
+            background: linear-gradient(135deg, #f3eeff, #eee7ff);
+            color: #44327e;
+            font-size: 15px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .user .bubble {
+            color: white;
+            background: linear-gradient(135deg, #7554df, #5030bd);
+            border-radius: 22px 8px 22px 22px;
+        }
+
+        .timestamp {
+            font-size: 11px;
+            color: #9c8dc8;
+            margin: 7px 5px 0;
+        }
+
+        .user .timestamp {
+            text-align: right;
+        }
+
+        /* CHAT FOOTER */
+
+        .chat-footer {
+            flex-shrink: 0;
+            padding: 0 25px 16px;
+        }
+
+        .suggestion-title {
+            border-top: 1px solid #eee8ff;
+            padding-top: 16px;
+            margin-bottom: 13px;
+            font-size: 13px;
+            color: #7666ab;
+        }
+
+        .suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .suggestion {
+            flex: 1 1 auto;
+            padding: 11px 14px;
+            border: 1px solid #dfd2ff;
+            border-radius: 28px;
+            background: #fffaff;
+            color: #7755d8;
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .suggestion:hover {
+            background: #eee6ff;
+            transform: translateY(-2px);
+        }
+
+        .suggestion:disabled,
+        .send-button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .message-input {
+            flex: 1;
+            min-width: 0;
+            height: 57px;
+            border: 1px solid #e4d8ff;
+            border-radius: 35px;
+            padding: 0 22px;
+            outline: none;
+            background: #fdfbff;
+            color: var(--dark-purple);
+            font-family: inherit;
+            font-size: 14px;
+            box-shadow: 0 4px 14px #a58bd814;
+        }
+
+        .message-input:focus {
+            border-color: #a48af1;
+            box-shadow: 0 0 0 3px #a48af124;
+        }
+
+        .send-button {
+            width: 55px;
+            height: 55px;
+            border: 4px solid #eee7ff;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7858e6, #5030bd);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px #7554df35;
+            transition: .2s;
+        }
+
+        .send-button:hover {
+            transform: scale(1.06);
+        }
+
+        .disclaimer {
+            text-align: center;
+            color: #9b8dc2;
+            font-size: 11px;
+            margin-top: 13px;
+        }
+
+        /* WELLNESS RECOMMENDATIONS */
+
+        .wellness-recommendations {
+            margin-top: 13px;
+            padding: 15px;
+            background: linear-gradient(135deg, #faf7ff, #f0eaff);
+            border: 1px solid #e5d9ff;
+            border-radius: 17px;
+        }
+
+        .recommendation-heading {
+            color: #6246b5;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .recommendation-link {
+            display: block;
+            text-decoration: none;
+            padding: 11px 13px;
+            margin-top: 8px;
+            border: 1px solid #e5d9ff;
+            border-radius: 13px;
+            background: white;
+            color: #59418e;
+            transition: .2s;
+        }
+
+        .recommendation-link:hover {
+            background: #eee7ff;
+            transform: translateY(-2px);
+        }
+
+        .recommendation-link strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .recommendation-link span {
+            display: block;
+            font-size: 11px;
+            color: #8879b0;
+            line-height: 1.5;
+        }
+
+        /* DAILY REMINDER */
+
+        .reminder-card {
+            align-self: start;
+            margin-top: 20px;
+            padding: 19px 15px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #ffffff, #f0eaff);
+            border: 1px solid #e5d9ff;
+            box-shadow: 0 10px 30px rgba(106,76,190,.09);
+        }
+
+        .reminder-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #e9deff;
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .reminder-label {
+            color: #957bc9;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin-bottom: 9px;
+        }
+
+        .reminder-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #50378b;
+            font-size: 19px;
+            line-height: 1.4;
+            margin-bottom: 9px;
+        }
+
+        .reminder-message {
+            color: #81739f;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .reminder-divider {
+            height: 1px;
+            background: #e4d9f7;
+            margin: 15px 0;
+        }
+
+        .reminder-link {
+            color: #7654d1;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .reminder-link span {
+            margin-left: 3px;
+        }
+
+        .reminder-link:hover {
+            color: #5030bd;
+        }
+
+        /* LARGE SCREENS */
+
+        @media (min-width: 1600px) {
+            .main-layout {
+                grid-template-columns: 290px minmax(0, 1fr);
+            }
+
+            .messages {
+                gap: 24px;
+                padding: 28px 32px;
+            }
+
+            .bubble {
+                font-size: 16px;
+            }
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1100px) {
+            .navbar {
+                width: 95%;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links {
+                gap: 6px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+                padding: 9px 11px;
+            }
+
+            .main-layout {
+                width: 95%;
+                grid-template-columns: 190px minmax(0, 1fr);
+                gap: 10px;
+                height: calc(100vh - 125px);
+            }
+
+            .robot-image {
+                max-width: 175px;
+            }
+
+            .chat-area {
+                grid-template-columns: minmax(0, 1fr) 145px;
+                gap: 9px;
+            }
+
+            .reminder-card {
+                padding: 14px 11px;
+            }
+
+            .chat-header {
+                padding: 16px;
+            }
+
+            .messages {
+                padding: 18px 15px;
+            }
+
+            .chat-footer {
+                padding: 0 15px 12px;
+            }
+
+            .suggestion {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            .message {
+                max-width: 95%;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            body {
+                overflow-y: auto;
+            }
+
+            .navbar {
+                margin: 10px auto 15px;
+                padding: 12px;
+                gap: 12px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding: 7px 2px;
+            }
+
+            .get-started {
+                padding: 10px 14px;
+                font-size: 12px;
+            }
+
+            .main-layout {
+                display: flex;
+                flex-direction: column;
+                height: auto;
+                min-height: 0;
+                max-height: none;
+                margin-bottom: 15px;
+            }
+
+            .robot-panel {
+                flex-direction: row;
+                justify-content: flex-start;
+                gap: 13px;
+                padding: 10px 14px;
+                text-align: left;
+                min-height: 105px;
+            }
+
+            .robot-image {
+                width: 95px;
+                height: 95px;
+                max-height: none;
+                object-fit: contain;
+                flex-shrink: 0;
+            }
+
+            .robot-details {
+                flex: 1;
+            }
+
+            .robot-title {
+                font-size: 21px;
+                margin-top: 0;
+            }
+
+            .robot-description,
+            .features {
+                display: none;
+            }
+
+            .chat-area {
+                display: flex;
+                flex-direction: column;
+                height: auto;
+            }
+
+            .chat-card {
+                height: 70vh;
+                min-height: 490px;
+                border-radius: 23px;
+            }
+
+            .chat-header {
+                padding: 13px;
+            }
+
+            .assistant-name {
+                font-size: 16px;
+            }
+
+            .messages {
+                padding: 15px 12px;
+                gap: 16px;
+            }
+
+            .message {
+                max-width: 100%;
+                gap: 8px;
+            }
+
+            .message-avatar {
+                width: 31px;
+                height: 31px;
+                font-size: 17px;
+            }
+
+            .bubble {
+                padding: 11px 13px;
+                font-size: 13px;
+            }
+
+            .chat-footer {
+                padding: 0 12px 12px;
+            }
+
+            .suggestions {
+                gap: 7px;
+            }
+
+            .suggestion {
+                font-size: 11px;
+                padding: 9px 10px;
+            }
+
+            .message-input {
+                height: 49px;
+                padding: 0 15px;
+            }
+
+            .send-button {
+                width: 49px;
+                height: 49px;
+            }
+
+            .disclaimer {
+                font-size: 10px;
+                line-height: 1.5;
+            }
+
+            .reminder-card {
+                width: 100%;
+                margin: 0 0 15px;
+                padding: 15px;
+            }
+
+            .reminder-card h3 {
+                font-size: 18px;
+            }
+
+            .clear-history-button {
+                font-size: 10px;
+                padding: 8px;
+            }
+
+            .header-actions {
+                gap: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="decoration star-one">✦</div>
+    <div class="decoration star-two">✧</div>
+    <div class="decoration heart-one">♡</div>
+    <div class="decoration heart-two">♡</div>
+    <div class="orb orb-left"></div>
+    <div class="orb orb-right"></div>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">♡</span>
+            MeloMind
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="journey.html">Journey</a>
+            <a href="chatbot.html" class="active">Chatbot</a>
+            <a href="gesture.html" class="gesture-link">✋ Gesture</a>
+            <a href="wellness.html" class="wellness-link">✦ Wellness</a>
+            <a href="mood.html">Mood Tracking</a>
+        </nav>
+
+        <a href="journey.html" class="get-started">Get Started</a>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-layout">
+
+        <!-- ROBOT PANEL -->
+
+        <aside class="robot-panel">
+
+            <img
+                src="robot.png"
+                alt="Cute MeloMind robot holding a glowing heart"
+                class="robot-image"
+            >
+
+            <div class="robot-details">
+
+                <h2 class="robot-title">MeloMind</h2>
+
+                <p class="online">
+                    <span></span>Here to listen
+                </p>
+
+                <p class="robot-description">
+                    You can talk to me about anything —
+                    I'm here for you.
+                </p>
+
+                <div class="features">
+
+                    <div class="feature">
+                        <span class="feature-icon">☏</span>
+                        <span>Safe &amp; Private</span>
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-icon">♡</span>
+                        <span>Emotion Aware</span>
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-icon">✧</span>
+                        <span>Always Supportive</span>
+                    </div>
+
+                </div>
+            </div>
+        </aside>
+
+        <!-- CHAT AND REMINDER AREA -->
+
+        <div class="chat-area">
+
+            <!-- CHAT CARD -->
+
+            <section class="chat-card">
+
+                <div class="chat-header">
+
+                    <div class="assistant-info">
+
+                        <div class="assistant-avatar">🤖</div>
+
+                        <div>
+                            <h2 class="assistant-name">
+                                MeloMind Assistant
+                            </h2>
+
+                            <p class="assistant-status" id="chatStatus">
+                                🟢 Loading your chat...
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="header-actions">
+                        <button
+                            type="button"
+                            class="clear-history-button"
+                            id="clearHistoryBtn"
+                            disabled>
+                            🗑 Clear History
+                        </button>
+
+                        <span class="favorite">♡</span>
+                    </div>
+
+                </div>
+
+                <!-- CHAT MESSAGES -->
+
+                <div class="messages" id="messages"></div>
+
+                <!-- CHAT FOOTER -->
+
+                <div class="chat-footer">
+
+                    <p class="suggestion-title">
+                        ✨ Not sure what to say? Start here.
+                    </p>
+
+                    <div class="suggestions">
+
+                        <button type="button"
+                            class="suggestion"
+                            data-message="I'm feeling stressed">
+                            ✦ I'm stressed
+                        </button>
+
+                        <button type="button"
+                            class="suggestion"
+                            data-message="Help me relax">
+                            ✿ Help me relax
+                        </button>
+
+                        <button type="button"
+                            class="suggestion"
+                            data-message="I need motivation">
+                            ✧ I need motivation
+                        </button>
+
+                        <button type="button"
+                            class="suggestion"
+                            data-message="I'm feeling lonely">
+                            ♡ I'm feeling lonely
+                        </button>
+
+                    </div>
+
+                    <form class="input-row" id="chatForm">
+
+                        <input
+                            type="text"
+                            id="messageInput"
+                            class="message-input"
+                            placeholder="Type your message..."
+                            autocomplete="off"
+                            aria-label="Type your message"
+                            maxlength="4000"
+                            required
+                            disabled
+                        >
+
+                        <button type="submit"
+                            class="send-button"
+                            aria-label="Send message"
+                            disabled>
+                            ➤
+                        </button>
+
+                    </form>
+
+                    <p class="disclaimer">
+                        ♡ MeloMind offers emotional support, not professional diagnosis.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- DAILY REMINDER -->
+
+            <aside class="reminder-card">
+
+                <div class="reminder-icon">💜</div>
+
+                <p class="reminder-label">
+                    A LITTLE REMINDER
+                </p>
+
+                <h3>
+                    Take care of yourself.
+                </h3>
+
+                <p class="reminder-message">
+                    Take a deep breath, drink some water,
+                    and remember that you deserve kindness too.
+                </p>
+
+                <div class="reminder-divider"></div>
+
+                <a href="mood.html" class="reminder-link">
+                    Check your mood <span>→</span>
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- CHATBOT JAVASCRIPT -->
+
+    <script>
+
+        const messages = document.getElementById("messages");
+        const chatForm = document.getElementById("chatForm");
+        const messageInput = document.getElementById("messageInput");
+        const sendButton = chatForm.querySelector('button[type="submit"]');
+        const suggestionButtons = document.querySelectorAll(".suggestion");
+        const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+        const chatStatus = document.getElementById("chatStatus");
+
+        let isSending = false;
+        let chatReady = false;
+
+        // ==========================================
+        // UNIQUE CHAT ID FOR THIS BROWSER
+        // ==========================================
+
+        function createChatId() {
+
+            if (window.crypto && crypto.randomUUID) {
+                return crypto.randomUUID();
+            }
+
+            return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+
+                const r = Math.random() * 16 | 0;
+                const v = c === "x" ? r : (r & 0x3 | 0x8);
+
+                return v.toString(16);
+
+            });
+        }
+
+        let chatId = localStorage.getItem("melomind_chat_id");
+
+        if (!chatId) {
+
+            chatId = createChatId();
+
+            localStorage.setItem("melomind_chat_id", chatId);
+
+        }
+
+        // ==========================================
+        // TIME
+        // ==========================================
+
+        function getTime(date = new Date()) {
+
+            return new Date(date).toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+        }
+
+        // ==========================================
+        // INITIAL GREETING
+        // ==========================================
+
+        function showGreeting() {
+
+            addMessage(
+                "Hi there! 💜 I'm glad you're here. How are you feeling today?",
+                "bot"
+            );
+
+        }
+
+        // ==========================================
+        // ADD CHAT MESSAGE
+        // ==========================================
+
+        function addMessage(text, sender, timestamp = new Date()) {
+
+            const message = document.createElement("div");
+            message.className = "message " + sender;
+
+            const avatar = document.createElement("div");
+            avatar.className = "message-avatar";
+            avatar.textContent = sender === "user" ? "💜" : "🤖";
+
+            const content = document.createElement("div");
+            content.className = "message-content";
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+            bubble.textContent = text;
+
+            const time = document.createElement("p");
+            time.className = "timestamp";
+            time.textContent = getTime(timestamp);
+
+            content.appendChild(bubble);
+            content.appendChild(time);
+
+            message.appendChild(avatar);
+            message.appendChild(content);
+
+            messages.appendChild(message);
+
+            messages.scrollTop = messages.scrollHeight;
+
+            return message;
+
+        }
+
+        // ==========================================
+        // WELLNESS RECOMMENDATIONS
+        // ONLY FOR SADNESS OR LONELINESS
+        // ==========================================
+
+        function getWellnessRecommendations(message) {
+
+            const activities = {
+
+                breathing: {
+                    title: "Mindful Breathing 🌿",
+                    description: "Take a gentle breathing break and slow things down.",
+                    url: "wellness.html?activity=breathing"
+                },
+
+                relaxation: {
+                    title: "Relaxation Break 🦋",
+                    description: "Give your mind a peaceful moment to rest.",
+                    url: "wellness.html?activity=relaxation"
+                },
+
+                mood: {
+                    title: "Mood Check-In 💜",
+                    description: "Pause and check in with how you're feeling.",
+                    url: "wellness.html?activity=mood"
+                }
+
+            };
+
+            const sadnessOrLoneliness =
+                /\b(sad|sadness|lonely|alone|loneliness|heartbroken|crying|cry|unhappy|upset|hurt|down|depressed|isolated|left out|feel empty|feeling empty|miss someone|nobody cares|no one cares)\b/i;
+
+            if (!sadnessOrLoneliness.test(message)) {
+                return [];
+            }
+
+            return [
+                activities.breathing,
+                activities.relaxation,
+                activities.mood
+            ];
+
+        }
+
+        // ==========================================
+        // SHOW WELLNESS ACTIVITIES
+        // ==========================================
+
+        function addWellnessRecommendations(userMessage) {
+
+            const recommendations = getWellnessRecommendations(userMessage);
+
+            if (recommendations.length === 0) return;
+
+            const message = document.createElement("div");
+            message.className = "message bot";
+
+            const avatar = document.createElement("div");
+            avatar.className = "message-avatar";
+            avatar.textContent = "🌸";
+
+            const content = document.createElement("div");
+            content.className = "message-content";
+
+            const panel = document.createElement("div");
+            panel.className = "wellness-recommendations";
+
+            const heading = document.createElement("p");
+            heading.className = "recommendation-heading";
+            heading.textContent = "A little self-care for you 💜";
+
+            panel.appendChild(heading);
+
+            recommendations.forEach(activity => {
+
+                const link = document.createElement("a");
+                link.className = "recommendation-link";
+                link.href = activity.url;
+
+                const title = document.createElement("strong");
+                title.textContent = activity.title;
+
+                const description = document.createElement("span");
+                description.textContent = activity.description;
+
+                link.appendChild(title);
+                link.appendChild(description);
+
+                panel.appendChild(link);
+
+            });
+
+            const timestamp = document.createElement("p");
+            timestamp.className = "timestamp";
+            timestamp.textContent = getTime();
+
+            content.appendChild(panel);
+            content.appendChild(timestamp);
+
+            message.appendChild(avatar);
+            message.appendChild(content);
+
+            messages.appendChild(message);
+
+            messages.scrollTop = messages.scrollHeight;
+
+        }
+
+        // ==========================================
+        // LOAD SAVED CHAT HISTORY
+        // ==========================================
+
+        async function loadChatHistory() {
+
+            chatReady = false;
+
+            messageInput.disabled = true;
+            sendButton.disabled = true;
+            clearHistoryBtn.disabled = true;
+
+            chatStatus.textContent = "🟡 Loading your chat...";
+
+            try {
+
+                const response = await fetch(
+                    `/api/history/${encodeURIComponent(chatId)}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Could not load chat history.");
+                }
+
+                messages.innerHTML = "";
+
+                const savedMessages = data.messages || [];
+
+                if (savedMessages.length === 0) {
+
+                    showGreeting();
+
+                } else {
+
+                    let previousUserMessage = "";
+
+                    savedMessages.forEach(item => {
+
+                        const sender = item.role === "user" ? "user" : "bot";
+
+                        addMessage(
+                            item.text,
+                            sender,
+                            item.created_at
+                        );
+
+                        if (item.role === "user") {
+
+                            previousUserMessage = item.text;
+
+                        }
+
+                        if (item.role === "assistant") {
+
+                            if (previousUserMessage) {
+                                addWellnessRecommendations(previousUserMessage);
+                            }
+
+                            previousUserMessage = "";
+
+                        }
+
+                    });
+
+                }
+
+                chatReady = true;
+
+                chatStatus.textContent = "🟢 Your conversations are saved";
+
+            } catch (error) {
+
+                console.error("History loading error:", error);
+
+                messages.innerHTML = "";
+
+                addMessage(
+                    "I couldn't load your saved chat history. Please check that the MeloMind server is running and refresh the page. 💜",
+                    "bot"
+                );
+
+                chatStatus.textContent = "🔴 Unable to load history";
+
+            } finally {
+
+                messageInput.disabled = !chatReady;
+                sendButton.disabled = !chatReady;
+                clearHistoryBtn.disabled = !chatReady;
+
+                if (chatReady) {
+                    messageInput.focus();
+                }
+
+            }
+
+        }
+
+        // ==========================================
+        // SEND MESSAGE AND SAVE IN SQLITE
+        // ==========================================
+
+        async function sendMessage(text) {
+
+            const cleanText = text.trim();
+
+            if (!cleanText || isSending || !chatReady) return;
+
+            isSending = true;
+
+            messageInput.value = "";
+            messageInput.disabled = true;
+            sendButton.disabled = true;
+            clearHistoryBtn.disabled = true;
+
+            suggestionButtons.forEach(button => {
+                button.disabled = true;
+            });
+
+            addMessage(cleanText, "user");
+
+            const typingMessage = addMessage(
+                "MeloMind is thinking... 💜",
+                "bot"
+            );
+
+            try {
+
+                const response = await fetch("/api/chat", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: cleanText,
+                        chat_id: chatId
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Unable to get a reply.");
+                }
+
+                const reply =
+                    data.reply ??
+                    data.response ??
+                    data.text ??
+                    data.message;
+
+                if (typeof reply !== "string" || !reply.trim()) {
+                    throw new Error("The server returned an empty reply.");
+                }
+
+                typingMessage.remove();
+
+                addMessage(reply, "bot");
+
+                addWellnessRecommendations(cleanText);
+
+            } catch (error) {
+
+                console.error("MeloMind chat error:", error);
+
+                typingMessage.remove();
+
+                addMessage(
+                    "Sorry, I couldn't connect right now. Please check the Flask server and Gemini API configuration, then try again. 💜",
+                    "bot"
+                );
+
+            } finally {
+
+                isSending = false;
+
+                messageInput.disabled = false;
+                sendButton.disabled = false;
+                clearHistoryBtn.disabled = false;
+
+                suggestionButtons.forEach(button => {
+                    button.disabled = false;
+                });
+
+                messageInput.focus();
+
+            }
+
+        }
+
+        // ==========================================
+        // CLEAR CHAT HISTORY
+        // ==========================================
+
+        clearHistoryBtn.addEventListener("click", async function() {
+
+            if (isSending || !chatReady) return;
+
+            const confirmClear = confirm(
+                "Are you sure you want to delete your entire chat history? This cannot be undone."
+            );
+
+            if (!confirmClear) return;
+
+            clearHistoryBtn.disabled = true;
+            messageInput.disabled = true;
+            sendButton.disabled = true;
+
+            try {
+
+                const response = await fetch(
+                    `/api/history/${encodeURIComponent(chatId)}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Could not clear history.");
+                }
+
+                messages.innerHTML = "";
+
+                showGreeting();
+
+                alert("Your chat history has been cleared. 💜");
+
+            } catch (error) {
+
+                console.error("Clear history error:", error);
+
+                alert("Could not clear your history. Please try again.");
+
+            } finally {
+
+                messageInput.disabled = false;
+                sendButton.disabled = false;
+                clearHistoryBtn.disabled = false;
+
+                messageInput.focus();
+
+            }
+
+        });
+
+        // ==========================================
+        // CHAT FORM
+        // ==========================================
+
+        chatForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            sendMessage(messageInput.value);
+
+        });
+
+        // ==========================================
+        // SUGGESTION BUTTONS
+        // ==========================================
+
+        suggestionButtons.forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                sendMessage(this.dataset.message || "");
+
+            });
+
+        });
+
+        // ==========================================
+        // START CHATBOT
+        // ==========================================
+
+        loadChatHistory();
+
+    </script>
+
+</body>
+</html>

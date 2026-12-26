@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3eaff">
+  <title>Mood Tracker | MeloMind</title>
+  <link rel="stylesheet" href="mood.css">
+  <script src="mood.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="MeloMind home">
+    <span class="brand-icon">✦</span>
+    <span>MeloMind</span>
+    <span class="brand-tagline">· Better Minds · Brighter Days</span>
+  </a>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="journey.html">Journey</a>
+    <a href="chatbot.html">Chatbot</a>
+    <a href="gesture.html">Gestures</a>
+    <a href="mood.html" class="active">♡ Track My Mood</a>
+  </nav>
+</header>
+
+<main class="page-container">
+
+  <!-- WELCOME SECTION -->
+  <section class="welcome">
+
+    <div class="welcome-copy">
+      <p class="eyebrow">YOUR PERSONAL WELLNESS SPACE</p>
+
+      <h1>How are you feeling <span>today?</span></h1>
+
+      <p class="welcome-text">
+        Take a moment for yourself. Every feeling deserves to be heard.
+      </p>
+    </div>
+
+    <div class="universe-art" aria-label="Planets representing different moods">
+      <span class="star star-a">✦</span>
+      <span class="star star-b">✧</span>
+      <span class="star star-c">✦</span>
+      <span class="star star-d">✧</span>
+
+      <div class="cloud cloud-a"></div>
+      <div class="cloud cloud-b"></div>
+
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+
+      <div class="planet planet-happy"><span>☺</span></div>
+      <div class="planet planet-calm"><span>⌣</span></div>
+      <div class="planet planet-okay"><span>☻</span></div>
+      <div class="planet planet-sad"><span>☹</span></div>
+      <div class="planet planet-stressed"><span>ϟ</span></div>
+
+      <div class="heart-planet"><span>♥</span></div>
+
+      <p class="universe-caption">
+        Your feelings<br>matter <span>♡</span>
+      </p>
+    </div>
+
+  </section>
+
+  <!-- DAILY REMINDER -->
+  <section class="daily-reminder" id="dailyReminder">
+
+    <div class="reminder-icon" id="reminderIcon">♡</div>
+
+    <div class="reminder-content">
+      <p class="eyebrow" id="reminderEyebrow">A LITTLE REMINDER</p>
+
+      <h2 id="reminderTitle">
+        Have you checked in with yourself today?
+      </h2>
+
+      <p id="reminderText">
+        Take a few seconds for yourself. Your feelings matter,
+        and MeloMind is here to listen.
+      </p>
+    </div>
+
+    <button type="button" class="reminder-button" id="reminderButton">
+      Check in now <span>→</span>
+    </button>
+
+  </section>
+
+  <!-- MAIN DASHBOARD -->
+  <section class="dashboard">
+
+    <!-- MOOD CHECK-IN -->
+    <article class="panel checkin-panel">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DAILY CHECK-IN</p>
+          <h2>Choose your mood</h2>
+        </div>
+
+        <span class="date-pill" id="todayLabel">Today</span>
+      </div>
+
+      <p class="muted">
+        Which feeling best describes your day?
+      </p>
+
+      <div class="mood-options" id="moodOptions"
+           role="group" aria-label="Choose your mood">
+
+        <button type="button" class="mood-option happy"
+                data-mood="Happy" aria-pressed="false">
+          <span class="mood-orb">
+            <span class="planet-face">☺</span>
+            <span class="planet-sparkle">✦</span>
+          </span>
+          <span>Happy</span>
+        </button>
+
+        <button type="button" class="mood-option calm"
+                data-mood="Calm" aria-pressed="false">
+          <span class="mood-orb">
+            <span class="planet-face">⌣</span>
+            <span class="planet-sparkle">✧</span>
+          </span>
+          <span>Calm</span>
+        </button>
+
+        <button type="button" class="mood-option okay"
+                data-mood="Okay" aria-pressed="false">
+          <span class="mood-orb">
+            <span class="planet-face">☻</span>
+            <span class="planet-sparkle">✦</span>
+          </span>
+          <span>Okay</span>
+        </button>
+
+        <button type="button" class="mood-option sad"
+                data-mood="Sad" aria-pressed="false">
+          <span class="mood-orb">
+            <span class="planet-face">☹</span>
+            <span class="planet-sparkle">✧</span>
+          </span>
+          <span>Sad</span>
+        </button>
+
+        <button type="button" class="mood-option stressed"
+                data-mood="Stressed" aria-pressed="false">
+          <span class="mood-orb">
+            <span class="planet-face">≋</span>
+            <span class="planet-sparkle">ϟ</span>
+          </span>
+          <span>Stressed</span>
+        </button>
+
+      </div>
+
+      <form id="moodForm">
+
+        <label class="field-label" for="moodDate">
+          Entry date
+        </label>
+
+        <input type="date" id="moodDate" required>
+
+        <div class="label-row">
+          <label class="field-label" for="moodNote">
+            Your thoughts <span>(optional)</span>
+          </label>
+
+          <span class="character-count" id="charCount">0/500</span>
+        </div>
+
+        <textarea id="moodNote" maxlength="500"
+          placeholder="What made you feel this way today? Write anything on your mind..."
+          rows="3"></textarea>
+
+        <p id="feedbackMessage" class="feedback-message"
+           role="status" aria-live="polite">
+          Select a mood to begin your check-in.
+        </p>
+
+        <button type="submit" class="primary-button" id="saveMood">
+          <span>✦</span> Save mood entry
+          <span class="button-arrow">→</span>
+        </button>
+
+      </form>
+    </article>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+
+      <article class="panel journey-panel">
+
+        <p class="eyebrow">YOUR JOURNEY</p>
+        <h2>A little reflection</h2>
+
+        <div class="summary-grid">
+
+          <div class="summary-card">
+            <span class="summary-icon">▤</span>
+            <strong id="totalEntries">0</strong>
+            <span>Total entries</span>
+          </div>
+
+          <div class="summary-card">
+            <span class="summary-icon" id="mostCommonIcon">✿</span>
+            <strong class="common-mood" id="mostCommon">—</strong>
+            <span>Most logged mood</span>
+          </div>
+
+        </div>
+
+        <div class="reflection">
+          <span class="reflection-icon">💜</span>
+
+          <div>
+            <strong>A gentle reminder</strong>
+            <p id="reflectionText">
+              Your feelings matter. Start by checking in with yourself today.
+            </p>
+          </div>
+        </div>
+
+      </article>
+
+      <article class="panel timeline-panel">
+
+        <div class="section-heading timeline-heading">
+          <div>
+            <h3>Your Mood Timeline</h3>
+            <p class="muted">
+              A glimpse of your recent emotional journey
+            </p>
+          </div>
+
+          <a href="#moodHistory" class="timeline-link">
+            View full journey →
+          </a>
+        </div>
+
+        <div class="mood-chart" id="moodChart"
+             aria-label="Mood timeline for the last seven days"></div>
+
+        <div class="chart-legend">
+          <span><i class="legend-happy"></i> Positive</span>
+          <span><i class="legend-neutral"></i> Steady</span>
+          <span><i class="legend-difficult"></i> Difficult</span>
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+  <!-- MOOD HISTORY -->
+  <section class="panel history-panel" id="moodHistory">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL JOURNAL</p>
+        <h2>Moments you've collected</h2>
+        <p class="muted">
+          Every entry is a small piece of your journey.
+        </p>
+      </div>
+
+      <button type="button" id="clearAll" class="text-button">
+        Clear all entries
+      </button>
+    </div>
+
+    <div class="history-list" id="moodHistoryList">
+      <div class="empty-state">
+        <span>☁</span>
+        Your mood memories will appear here after your first check-in.
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <span class="footer-heart">♥</span>
+    A little kindness for your mind, every day.
+
+    <p>
+      MeloMind · Your feelings matter. There is no wrong way to feel.
+    </p>
+  </footer>
+
+</main>
+
+</body>
+</html>

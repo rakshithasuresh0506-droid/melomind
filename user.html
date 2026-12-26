@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melomind | User Module</title>
+
+    <link rel="stylesheet" href="user.css">
+</head>
+
+<body>
+
+    <div class="background-circle circle-one"></div>
+    <div class="background-circle circle-two"></div>
+    <div class="background-circle circle-three"></div>
+
+    <header>
+        <a href="index.html" class="back-btn">← Back to Modules</a>
+
+        <div class="brand">
+            <span class="brand-dot"></span>
+            MELOMIND
+        </div>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <div>
+                <p class="small-title">01 · USER MODULE</p>
+
+                <h1>
+                    Your space.<br>
+                    <span>Your comfort.</span>
+                </h1>
+
+                <p class="intro-text">
+                    Create your personal profile and preferences
+                    to make your Melomind experience more personal
+                    and supportive.
+                </p>
+            </div>
+
+            <div class="welcome-card">
+                <div class="avatar">
+                    ♡
+                </div>
+
+                <h2 id="welcomeText">Welcome to Melomind</h2>
+
+                <p>
+                    Tell us a little about yourself.
+                </p>
+            </div>
+        </section>
+
+
+        <section class="profile-section">
+
+            <div class="section-heading">
+                <p>PERSONAL PROFILE</p>
+                <h2>Let's get to know you</h2>
+            </div>
+
+            <div class="profile-card">
+
+                <form id="profileForm">
+
+                    <div class="form-row">
+
+                        <div class="input-group">
+                            <label for="name">Your Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter your name"
+                                required
+                            >
+                        </div>
+
+                        <div class="input-group">
+                            <label for="age">Age</label>
+                            <input
+                                type="number"
+                                id="age"
+                                placeholder="Enter your age"
+                                min="1"
+                                max="100"
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="input-group">
+                        <label>How are you feeling today?</label>
+
+                        <div class="mood-options">
+
+                            <button type="button" class="mood" data-mood="Happy">
+                                😊
+                                <span>Happy</span>
+                            </button>
+
+                            <button type="button" class="mood" data-mood="Calm">
+                                😌
+                                <span>Calm</span>
+                            </button>
+
+                            <button type="button" class="mood" data-mood="Okay">
+                                🙂
+                                <span>Okay</span>
+                            </button>
+
+                            <button type="button" class="mood" data-mood="Sad">
+                                😔
+                                <span>Sad</span>
+                            </button>
+
+                            <button type="button" class="mood" data-mood="Stressed">
+                                😣
+                                <span>Stressed</span>
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="interest">
+                            What would you like Melomind to focus on?
+                        </label>
+
+                        <select id="interest">
+
+                            <option value="">
+                                Select an option
+                            </option>
+
+                            <option value="Emotional Support">
+                                Emotional Support
+                            </option>
+
+                            <option value="Stress Management">
+                                Stress Management
+                            </option>
+
+                            <option value="Daily Motivation">
+                                Daily Motivation
+                            </option>
+
+                            <option value="Mindfulness">
+                                Mindfulness
+                            </option>
+
+                            <option value="General Conversation">
+                                General Conversation
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label for="about">
+                            Anything you'd like Melomind to know?
+                        </label>
+
+                        <textarea
+                            id="about"
+                            rows="4"
+                            placeholder="Write something you would like to share..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="save-btn">
+                        Save My Profile →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="user.js"></script>
+
+</body>
+</html>
