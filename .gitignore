@@ -1,5 +1,5 @@
-.venu/
-venu/
+.venv/
+venv/
 __pycache__/
 *.pyc
 .env
@@ -7,5 +7,4 @@ __pycache__/
 !.env.example
 .vscode/
 .idea/
-*.db
 *.db
